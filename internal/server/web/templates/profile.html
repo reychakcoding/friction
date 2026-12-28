@@ -1,0 +1,205 @@
+<!--
+SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+{{define "content"}}
+<div class="space-y-8">
+  <!-- Profile Header -->
+  <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 pb-6">
+    <div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-3xl font-bold font-mono text-zinc-900">@{{.Profile.User.Username}}</h1>
+        <span id="sse-indicator" class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-full bg-white border border-stone-200 text-zinc-500">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span> live SSE
+        </span>
+      </div>
+      <p class="text-zinc-500 mt-1 text-sm">{{.Profile.User.DisplayName}}  -  Trust Score <span class="font-mono text-indigo-700 font-semibold">{{.Profile.TrustScore}}/100</span></p>
+      {{if .Milestones}}
+      <div class="flex flex-wrap gap-2 mt-3">
+        {{range .Milestones}}
+        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700">{{.}}</span>
+        {{end}}
+      </div>
+      {{end}}
+    </div>
+    <div class="flex gap-3">
+      <div class="bg-white border border-stone-200 rounded-xl px-4 py-3 text-right">
+        <div class="text-[11px] font-mono text-zinc-500">Verified Struggle</div>
+        <div id="live-hours" class="text-2xl font-bold font-mono text-indigo-700">{{printf "%.2f" .Hours}}h</div>
+      </div>
+      <div class="bg-white border border-stone-200 rounded-xl px-4 py-3 text-right">
+        <div class="text-[11px] font-mono text-zinc-500">Streak</div>
+        <div id="live-streak" class="text-2xl font-bold font-mono text-amber-700">{{.Profile.User.StreakDays}}d</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency Card: How Your Hours Are Scored -->
+  <section class="grid lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-7 bg-white border border-stone-200 rounded-xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-semibold">How Your Hours Are Scored</h2>
+        <span class="text-xs font-mono text-zinc-500">{{printf "%.2f" .RawHours}}h raw  -  {{printf "%.2f" .Hours}}h verified</span>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="flex justify-between font-mono text-xs mb-1">
+            <span class="text-indigo-700">Manual Coding (1.0x)</span>
+            <span>{{printf "%.2f" .ManualHours}}h ({{printf "%.1f" .ManualPct}}%)</span>
+          </div>
+          <div class="h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600" style="width: {{printf "%.1f" .ManualPct}}%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono text-xs mb-1">
+            <span class="text-sky-700">Debugging &amp; Verification (1.0x)</span>
+            <span>{{printf "%.2f" .DebugHours}}h ({{printf "%.1f" .DebugPct}}%)</span>
+          </div>
+          <div class="h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div class="h-full bg-sky-500" style="width: {{printf "%.1f" .DebugPct}}%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between font-mono text-xs mb-1">
+            <span class="text-amber-700">AI Orchestration Preview (0.4x, 2m cap)</span>
+            <span>{{printf "%.2f" .OrchHours}}h ({{printf "%.1f" .OrchPct}}%)</span>
+          </div>
+          <div class="h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div class="h-full bg-amber-400" style="width: {{printf "%.1f" .OrchPct}}%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-stone-200 flex flex-wrap justify-between gap-2 text-xs font-mono">
+        <span class="text-[#EC3750]">Filtered Noise (idle / dark-flow / jiggler / one-shot): {{printf "%.2f" .FilteredHours}}h dropped (0.0x)</span>
+        <a href="/api/v1/users/{{.Profile.User.Username}}/stats" class="text-zinc-500 hover:text-indigo-700">Hackatime JSON  - </a>
+      </div>
+    </div>
+
+    <!-- Embeddable README Badge -->
+    <div class="lg:col-span-5 bg-white border border-stone-200 rounded-xl p-5 space-y-4">
+      <h2 class="text-base font-semibold">Embeddable README Badge</h2>
+      <div class="bg-stone-100 border border-stone-200 rounded-lg p-3 flex items-center justify-center">
+        <img src="/badge/{{.Profile.User.Username}}.svg" alt="Struggle Tracker badge" />
+      </div>
+      <div class="space-y-2">
+        <textarea id="badge-md" readonly rows="2" class="w-full text-xs font-mono bg-stone-100 border border-stone-200 rounded-lg p-2 text-indigo-700">{{.BadgeMarkdown}}</textarea>
+        <button type="button" onclick="copyText('badge-md', this)" class="px-3 py-1.5 rounded-md bg-stone-100 hover:bg-slate-700 text-xs font-mono transition">
+          Copy Markdown Snippet
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 365-Day Heatmap -->
+  <section class="bg-white border border-stone-200 rounded-xl p-5 space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-base font-semibold">365-Day Productive Struggle Activity</h2>
+      <div class="flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
+        <span>Less</span>
+        <span class="w-3 h-3 rounded-sm bg-stone-100 inline-block"></span>
+        <span class="w-3 h-3 rounded-sm bg-emerald-900 inline-block"></span>
+        <span class="w-3 h-3 rounded-sm bg-emerald-700 inline-block"></span>
+        <span class="w-3 h-3 rounded-sm bg-indigo-600 inline-block"></span>
+        <span class="w-3 h-3 rounded-sm bg-indigo-600 inline-block"></span>
+        <span>More</span>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <div class="grid grid-flow-col grid-rows-7 gap-1 min-w-max">
+        {{range .HeatmapCells}}
+        <div class="w-3 h-3 rounded-sm {{heatColor .Level}}" title="{{.Day}}: {{printf "%.2f" .Hours}}h verified"></div>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Git Projects -->
+  <section class="bg-white border border-stone-200 rounded-xl p-5 space-y-4">
+    <h2 class="text-base font-semibold">Active Projects</h2>
+    {{if .Profile.Projects}}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {{range .Profile.Projects}}
+      <div class="bg-stone-100 border border-stone-200 rounded-xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="font-mono font-semibold text-zinc-900">{{.ProjectName}}</div>
+            <div class="text-[11px] font-mono text-zinc-500">{{slice12 .ProjectHash}}</div>
+          </div>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
+            {{.TrustScore}}/100
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+          <div class="text-zinc-500">Verified: <span class="text-indigo-700">{{printf "%.2f" (divf .WeightedSecs 3600)}}h</span></div>
+          <div class="text-zinc-500">Filtered: <span class="text-[#EC3750]">{{printf "%.2f" (divf .FilteredSecs 3600)}}h</span></div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-mono pt-2 border-t border-stone-200">
+          <a href="/api/v1/unified-projects/{{.ProjectHash}}" class="text-sky-700 hover:underline">Unified DB JSON</a>
+          {{if .LatestAuditID}}
+          <a href="/audits/{{.LatestAuditID}}" class="text-indigo-700 hover:underline">Audit Report</a>
+          {{end}}
+          <a href="/badge/{{$.Profile.User.Username}}/{{.ProjectHash}}.svg" class="text-zinc-500 hover:underline">Badge</a>
+        </div>
+      </div>
+      {{end}}
+    </div>
+    {{else}}
+    <p class="text-sm text-zinc-500">No projects synced yet.</p>
+    {{end}}
+  </section>
+
+  <!-- Recent Audit Bundles -->
+  {{if .Profile.Audits}}
+  <section class="bg-white border border-stone-200 rounded-xl p-5 space-y-3">
+    <h2 class="text-base font-semibold">Fraud Squad Audit Reports</h2>
+    <div class="divide-y divide-slate-800/80 text-sm">
+      {{range .Profile.Audits}}
+      <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="font-mono">
+          <a href="/audits/{{.ID}}" class="text-indigo-700 hover:underline">{{.ID}}</a>
+          <span class="text-zinc-500 ml-2">{{.ProjectName}}</span>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          {{if .ChainVerified}}
+            <span class="px-2 py-0.5 rounded bg-indigo-600/15 text-indigo-700 border border-indigo-200">VERIFIED</span>
+          {{else}}
+            <span class="px-2 py-0.5 rounded bg-rose-500/15 text-[#EC3750] border border-rose-500/30">TAMPERED</span>
+          {{end}}
+          {{if .Redacted}}
+            <span class="px-2 py-0.5 rounded bg-stone-100 text-zinc-700">Redacted</span>
+          {{end}}
+          <span class="text-zinc-500">Trust {{.TrustScore}}/100</span>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+</div>
+
+<script>
+  function copyText(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    navigator.clipboard.writeText(el.value).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = prev, 1500);
+    });
+  }
+  const es = new EventSource("/api/v1/stream/{{.Profile.User.Username}}");
+  es.addEventListener("stats", (e) => {
+    try {
+      const d = JSON.parse(e.data);
+      const h = document.getElementById("live-hours");
+      const s = document.getElementById("live-streak");
+      if (h && typeof d.total_effective_hours === "number") h.textContent = d.total_effective_hours.toFixed(2) + "h";
+      if (s && typeof d.streak_days === "number") s.textContent = d.streak_days + "d";
+    } catch {}
+  });
+</script>
+{{end}}
+

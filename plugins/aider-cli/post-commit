@@ -1,0 +1,33 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Git post-commit hook: reports commit hash and diffstat summary to the local
+# Struggle Tracker daemon. Fails open silently if daemon is offline.
+
+DAEMON_URL="${STRUGGLE_DAEMON_URL:-http://127.0.0.1:19847}"
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+HASH="$(git rev-parse HEAD 2>/dev/null || true)"
+STATS="$(git show --shortstat --format="" HEAD 2>/dev/null | tr '\n' ' ' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/"/\\"/g')"
+TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+ESC_ROOT="$(printf '%s' "$ROOT" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
+
+if [ -n "$HASH" ] && command -v curl >/dev/null 2>&1; then
+  PAYLOAD="{\"timestamp\":\"$TS\",\"event_type\":\"git_commit\",\"project_path\":\"$ESC_ROOT\",\"commit_hash\":\"$HASH\",\"diff_hash\":\"sha256:$HASH\",\"diff_stats\":\"$STATS\"}"
+  curl -sf -m 1 -X POST -H "Content-Type: application/json" -d "$PAYLOAD" "${DAEMON_URL%/}/api/v1/events" >/dev/null 2>&1 || true
+fi
+
+exit 0

@@ -1,0 +1,203 @@
+{{- /*
+  Copyright (C) 2026 Hack Club Struggle Tracker Contributors
+  SPDX-License-Identifier: AGPL-3.0-or-later
+*/ -}}
+{{define "content"}}
+<section class="grid lg:grid-cols-12 gap-10 items-center pt-2 pb-12">
+  <div class="lg:col-span-7 space-y-5">
+    <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.08]">
+      Track the hours you actually spend building.
+    </h1>
+
+    <p class="text-base text-zinc-600 leading-relaxed max-w-xl">
+      Friendly, passive time tracking for Hack Clubbers. Separates real coding, debugging, and steering AI from sitting AFK while an agent runs by itself.
+    </p>
+
+    <div class="pt-1 max-w-xl">
+      <div class="bg-zinc-900 text-zinc-100 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-800 text-xs">
+          <div class="flex gap-1.5">
+            <button type="button" onclick="setInstallOS('win')" id="tab-win" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-white font-medium transition">Windows</button>
+            <button type="button" onclick="setInstallOS('mac')" id="tab-mac" class="px-2.5 py-1 rounded-lg text-zinc-400 hover:text-white transition">macOS</button>
+            <button type="button" onclick="setInstallOS('linux')" id="tab-linux" class="px-2.5 py-1 rounded-lg text-zinc-400 hover:text-white transition">Linux</button>
+          </div>
+          <button type="button" onclick="copyInstallCmd()" id="copy-btn" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition">
+            Copy
+          </button>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs sm:text-sm overflow-x-auto py-0.5">
+          <span class="text-[#EC3750] select-none">&gt;</span>
+          <code id="install-cmd" class="text-zinc-100 whitespace-nowrap">irm https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.ps1 | iex</code>
+        </div>
+      </div>
+      <p class="mt-2.5 text-xs text-zinc-500">
+        Works automatically with OpenCode, Claude Code, Cursor, VS Code, Windsurf, Aider &amp; terminal builds.
+      </p>
+    </div>
+  </div>
+
+  <!-- Right Column: Warm Light Session Story Card -->
+  <div class="lg:col-span-5">
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-3.5">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <span class="font-mono text-xs text-zinc-400">35m session</span>
+        <span class="font-mono text-xs text-[#EC3750] font-semibold">13m 48s real focus</span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50 border border-stone-200/70">
+          <span class="text-zinc-800"><span class="font-mono text-zinc-400 mr-1.5">14:02</span> Writing prompt &amp; specs</span>
+          <span class="font-mono font-medium text-indigo-600">1.0x</span>
+        </div>
+        <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50/50 text-zinc-400">
+          <span><span class="font-mono mr-1.5">14:04</span> Agent running while AFK</span>
+          <span class="font-mono">0.0x</span>
+        </div>
+        <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50 border border-stone-200/70">
+          <span class="text-zinc-800"><span class="font-mono text-zinc-400 mr-1.5">14:18</span> Checking localhost preview</span>
+          <span class="font-mono font-medium text-amber-600">0.4x</span>
+        </div>
+        <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50/50 text-zinc-400">
+          <span><span class="font-mono mr-1.5">14:20</span> Same error loop ×6</span>
+          <span class="font-mono text-[#EC3750]">0.0x</span>
+        </div>
+        <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50 border border-stone-200/70">
+          <span class="text-zinc-800"><span class="font-mono text-zinc-400 mr-1.5">14:26</span> Edit + test exit 1 → 0</span>
+          <span class="font-mono font-medium text-indigo-600">1.0x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="pt-12 border-t border-stone-200/80 grid md:grid-cols-3 gap-5">
+  <div class="bg-white border border-stone-200 rounded-2xl p-5">
+    <h3 class="font-display text-base font-bold text-zinc-900">Zero manual timers</h3>
+    <p class="mt-2 text-sm text-zinc-600 leading-relaxed">
+      Switch across 5 Git repos in an afternoon. Every 60-second window maps to your active repo automatically.
+    </p>
+  </div>
+  <div class="bg-white border border-stone-200 rounded-2xl p-5">
+    <h3 class="font-display text-base font-bold text-zinc-900">Signal over idle hours</h3>
+    <p class="mt-2 text-sm text-zinc-600 leading-relaxed">
+      AFK agent runs, mouse jigglers, and oscillating broken-diff loops automatically drop to 0.0x.
+    </p>
+  </div>
+  <div class="bg-white border border-stone-200 rounded-2xl p-5">
+    <h3 class="font-display text-base font-bold text-zinc-900">Tamper-evident proof</h3>
+    <p class="mt-2 text-sm text-zinc-600 leading-relaxed">
+      Every bucket is SHA-256 hash-chained locally. Export a redacted <code class="font-mono text-xs bg-stone-100 px-1 rounded">.tar.zst</code> bundle when submitting.
+    </p>
+  </div>
+</section>
+
+<section class="mt-12 bg-white border border-stone-200 rounded-2xl p-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
+    <div>
+      <h2 class="font-display text-lg font-bold text-zinc-900">Try the 60-second window scorer</h2>
+      <p class="text-xs text-zinc-500 mt-0.5">Click a scenario to see how Struggle credits or filters that minute.</p>
+    </div>
+    <span id="sim-badge" class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+      1.0x · 60s credited
+    </span>
+  </div>
+
+  <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <button type="button" onclick="setSim('debug')" class="text-left p-3.5 rounded-xl bg-stone-50 border border-stone-200 hover:border-zinc-900 transition">
+      <div class="font-semibold text-sm text-zinc-900">Fix failing test</div>
+      <div class="text-xs text-zinc-500 mt-1">Read files + edit + exit 1 → 0</div>
+    </button>
+    <button type="button" onclick="setSim('preview')" class="text-left p-3.5 rounded-xl bg-stone-50 border border-stone-200 hover:border-zinc-900 transition">
+      <div class="font-semibold text-sm text-zinc-900">Browser preview</div>
+      <div class="text-xs text-zinc-500 mt-1">AI edits while checking localhost</div>
+    </button>
+    <button type="button" onclick="setSim('afk')" class="text-left p-3.5 rounded-xl bg-stone-50 border border-stone-200 hover:border-zinc-900 transition">
+      <div class="font-semibold text-sm text-zinc-900">AFK agent run</div>
+      <div class="text-xs text-zinc-500 mt-1">AI generates code while on Discord</div>
+    </button>
+    <button type="button" onclick="setSim('loop')" class="text-left p-3.5 rounded-xl bg-stone-50 border border-stone-200 hover:border-zinc-900 transition">
+      <div class="font-semibold text-sm text-zinc-900">Dark-flow loop</div>
+      <div class="text-xs text-zinc-500 mt-1">Same error pasted 6× in a row</div>
+    </button>
+  </div>
+  <p id="sim-explain" class="mt-4 text-xs text-zinc-600 font-mono bg-stone-50 rounded-xl px-4 py-3 border border-stone-200/80">
+    debugging_verification → Full 1.0x credit (60s) because you inspected files and turned a failing exit code into 0.
+  </p>
+</section>
+
+<section id="privacy" class="mt-12 pt-12 border-t border-stone-200/80">
+  <h2 class="font-display text-lg font-bold text-zinc-900">What leaves your computer vs. what stays local</h2>
+  <div class="mt-5 grid sm:grid-cols-2 gap-4 text-sm">
+    <div class="bg-white border border-stone-200 rounded-2xl p-5">
+      <div class="font-display font-bold text-sm text-zinc-900 mb-3">Sent to your profile</div>
+      <ul class="space-y-2 text-zinc-600 text-xs">
+        <li>• Minute-by-minute focus scores</li>
+        <li>• Project folder name &amp; anonymized ID</li>
+        <li>• Files edited &amp; build/test pass counts</li>
+        <li>• Breakdown of coding, AI steering &amp; debugging</li>
+      </ul>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl p-5">
+      <div class="font-display font-bold text-sm text-[#EC3750] mb-3">Stays on your laptop</div>
+      <ul class="space-y-2 text-zinc-600 text-xs">
+        <li>• Source code &amp; file diffs</li>
+        <li>• AI prompts &amp; model responses</li>
+        <li>• Terminal output &amp; keystrokes</li>
+        <li>• Window titles, URLs &amp; screenshots</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const cmds = {
+    win: 'irm https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.ps1 | iex',
+    mac: 'curl -fsSL https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.sh | bash',
+    linux: 'curl -fsSL https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.sh | bash'
+  };
+  function setInstallOS(os) {
+    document.getElementById('install-cmd').textContent = cmds[os];
+    ['win','mac','linux'].forEach(k => {
+      const el = document.getElementById('tab-' + k);
+      el.className = k === os
+        ? 'px-2.5 py-1 rounded-lg bg-zinc-800 text-white font-medium transition'
+        : 'px-2.5 py-1 rounded-lg text-zinc-400 hover:text-white transition';
+    });
+  }
+  function copyInstallCmd() {
+    navigator.clipboard.writeText(document.getElementById('install-cmd').textContent);
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+  const simStates = {
+    debug: {
+      badge: '1.0x · 60s credited',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200',
+      text: 'debugging_verification → Full 1.0x credit (60s) because you inspected files and turned a failing exit code into 0.'
+    },
+    preview: {
+      badge: '0.4x · 24s credited',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200',
+      text: 'ai_orchestration → 0.4x credit (24s), capped at 2 consecutive minutes until you inspect code or run tests.'
+    },
+    afk: {
+      badge: '0.0x · 0s filtered',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-stone-100 text-zinc-600 border border-stone-200',
+      text: 'filtered_idle → 0.0x credit because you were unfocused/AFK while the agent generated files unattended.'
+    },
+    loop: {
+      badge: '0.0x · 0s filtered',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-50 text-[#EC3750] border border-rose-200',
+      text: 'filtered_dark_flow → 0.0x credit after 5+ consecutive minutes of oscillating diffs or identical failing builds.'
+    }
+  };
+  function setSim(mode) {
+    const s = simStates[mode];
+    const b = document.getElementById('sim-badge');
+    b.textContent = s.badge;
+    b.className = s.cls;
+    document.getElementById('sim-explain').textContent = s.text;
+  }
+</script>
+{{end}}
+

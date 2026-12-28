@@ -1,0 +1,35 @@
+{
+  "name": "struggle-tracker",
+  "displayName": "Struggle Tracker",
+  "description": "Privacy-first AI-native Productive Struggle tracker for VS Code, Cursor, Windsurf, and Antigravity.",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-or-later",
+  "publisher": "hackclub",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Struggle Tracker",
+      "properties": {
+        "struggleTracker.daemonUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:19847",
+          "description": "Local loopback URL for the Struggle Tracker daemon."
+        },
+        "struggleTracker.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable passive event reporting to the local daemon."
+        }
+      }
+    }
+  }
+}

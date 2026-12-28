@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published
+# by the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Git post-checkout hook: notifies the local Struggle Tracker daemon of branch
+# or worktree switches so active project context updates immediately.
+
+PREV_HEAD="${1:-}"
+NEW_HEAD="${2:-}"
+IS_BRANCH_CHECKOUT="${3:-1}"
+
+DAEMON_URL="${STRUGGLE_DAEMON_URL:-http://127.0.0.1:19847}"
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+ESC_ROOT="$(printf '%s' "$ROOT" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
+
+if [ "$IS_BRANCH_CHECKOUT" = "1" ] && command -v curl >/dev/null 2>&1; then
+  PAYLOAD="{\"timestamp\":\"$TS\",\"event_type\":\"terminal_cmd\",\"project_path\":\"$ESC_ROOT\",\"command\":\"git checkout $BRANCH\",\"exit_code\":0,\"diff_hash\":\"sha256:${NEW_HEAD:-$PREV_HEAD}\",\"input_entropy\":1}"
+  curl -sf -m 1 -X POST -H "Content-Type: application/json" -d "$PAYLOAD" "${DAEMON_URL%/}/api/v1/events" >/dev/null 2>&1 || true
+fi
+
+exit 0
