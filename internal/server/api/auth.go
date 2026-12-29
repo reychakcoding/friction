@@ -130,7 +130,7 @@ func (s *Server) handleSlackLogin(w http.ResponseWriter, r *http.Request) {
 	})
 	q := url.Values{
 		"client_id":    {s.cfg.SlackClientID},
-		"scope":        {"openid profile email verification_status email"},
+		"response_type": {"code"}, "scope": {"openid email name profile slack_id"},
 		"redirect_uri": {s.cfg.SlackRedirectURI},
 		"state":        {state},
 	}
@@ -162,12 +162,12 @@ func (s *Server) handleSlackCallback(w http.ResponseWriter, r *http.Request) {
 
 	slackClient := &http.Client{Timeout: 10 * time.Second}
 	form := url.Values{
-		"code":          {code},
-		"client_id":     {s.cfg.SlackClientID},
+		"grant_type": {"authorization_code"}, "code": {code},
+		"client_id": {s.cfg.SlackClientID},
 		"client_secret": {s.cfg.SlackClientSecret},
 		"redirect_uri":  {s.cfg.SlackRedirectURI},
 	}
-	tokReq, err := http.NewRequestWithContext(r.Context(), http.MethodPost, "https://auth.hackclub.com/oauth/authorize/api/openid.connect.token", strings.NewReader(form.Encode()))
+	tokReq, err := http.NewRequestWithContext(r.Context(), http.MethodPost, "https://auth.hackclub.com/oauth/token", strings.NewReader(form.Encode()))
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "failed building slack request"})
 		return
@@ -184,12 +184,12 @@ func (s *Server) handleSlackCallback(w http.ResponseWriter, r *http.Request) {
 		AccessToken string `json:"access_token"`
 		Error       string `json:"error"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&tokResp); err != nil || !tokResp.OK {
+	if err := json.NewDecoder(resp.Body).Decode(&tokResp); err != nil || tokResp.AccessToken == "" {
 		writeJSON(w, http.StatusBadGateway, map[string]string{"error": "slack oauth rejected: " + tokResp.Error})
 		return
 	}
 
-	req, _ := http.NewRequestWithContext(r.Context(), http.MethodGet, "https://auth.hackclub.com/oauth/authorize/api/openid.connect.userInfo", nil)
+	req, _ := http.NewRequestWithContext(r.Context(), http.MethodGet, "https://auth.hackclub.com/oauth/userinfo", nil)
 	req.Header.Set("Authorization", "Bearer "+tokResp.AccessToken)
 	infoResp, err := slackClient.Do(req)
 	if err != nil {
