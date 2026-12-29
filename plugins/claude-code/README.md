@@ -1,4 +1,4 @@
-# Claude Code Hooks for Struggle Tracker
+# Claude Code Hooks for friction
 
 Captures `UserPromptSubmit` (`ai_prompt`), `PreToolUse` (`ai_tool_call`), `PostToolUse` (`ai_response`), and `Stop` events using zero-dependency shell or PowerShell forwarders.
 

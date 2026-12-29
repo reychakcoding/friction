@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -32,12 +32,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/daemon"
-	"github.com/hackclub/struggle-tracker/internal/protocol"
-	"github.com/hackclub/struggle-tracker/internal/server/db"
+	"github.com/hackclub/friction/internal/daemon"
+	"github.com/hackclub/friction/internal/protocol"
+	"github.com/hackclub/friction/internal/server/db"
 )
 
-const sessionCookieName = "struggle_session"
+const sessionCookieName = "friction_session"
 
 // CurrentUser resolves the signed-in user from the HMAC-signed session cookie.
 func (s *Server) CurrentUser(r *http.Request) *db.User {
@@ -130,11 +130,11 @@ func (s *Server) handleSlackLogin(w http.ResponseWriter, r *http.Request) {
 	})
 	q := url.Values{
 		"client_id":    {s.cfg.SlackClientID},
-		"scope":        {"openid profile email"},
+		"scope":        {"openid profile email verification_status email"},
 		"redirect_uri": {s.cfg.SlackRedirectURI},
 		"state":        {state},
 	}
-	http.Redirect(w, r, "https://slack.com/openid/connect/authorize?"+q.Encode(), http.StatusFound)
+	http.Redirect(w, r, "https://auth.hackclub.com/oauth/authorize?"+q.Encode(), http.StatusFound)
 }
 
 func (s *Server) handleSlackCallback(w http.ResponseWriter, r *http.Request) {
@@ -167,7 +167,7 @@ func (s *Server) handleSlackCallback(w http.ResponseWriter, r *http.Request) {
 		"client_secret": {s.cfg.SlackClientSecret},
 		"redirect_uri":  {s.cfg.SlackRedirectURI},
 	}
-	tokReq, err := http.NewRequestWithContext(r.Context(), http.MethodPost, "https://slack.com/api/openid.connect.token", strings.NewReader(form.Encode()))
+	tokReq, err := http.NewRequestWithContext(r.Context(), http.MethodPost, "https://auth.hackclub.com/oauth/authorize/api/openid.connect.token", strings.NewReader(form.Encode()))
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "failed building slack request"})
 		return
@@ -189,7 +189,7 @@ func (s *Server) handleSlackCallback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	req, _ := http.NewRequestWithContext(r.Context(), http.MethodGet, "https://slack.com/api/openid.connect.userInfo", nil)
+	req, _ := http.NewRequestWithContext(r.Context(), http.MethodGet, "https://auth.hackclub.com/oauth/authorize/api/openid.connect.userInfo", nil)
 	req.Header.Set("Authorization", "Bearer "+tokResp.AccessToken)
 	infoResp, err := slackClient.Do(req)
 	if err != nil {
@@ -203,7 +203,7 @@ func (s *Server) handleSlackCallback(w http.ResponseWriter, r *http.Request) {
 		Name    string `json:"name"`
 		Picture string `json:"picture"`
 	}
-	if err := json.NewDecoder(infoResp.Body).Decode(&ui); err != nil || !ui.OK {
+	if err := json.NewDecoder(infoResp.Body).Decode(&ui); err != nil || ui.Sub == "" {
 		writeJSON(w, http.StatusBadGateway, map[string]string{"error": "invalid slack userinfo"})
 		return
 	}

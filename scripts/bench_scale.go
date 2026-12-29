@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -17,7 +17,7 @@
 //go:build ignore
 
 // Reproducible load test simulating 15,488 MAU / 109,759 hours/month scale
-// (~50+ signed heartbeat batch requests/sec) against a running struggle-server.
+// (~50+ signed heartbeat batch requests/sec) against a running friction-server.
 //
 // Usage:
 //   go run scripts/bench_scale.go -url http://127.0.0.1:8080 -token stk_... -requests 500 -concurrency 20
@@ -36,12 +36,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/daemon"
-	"github.com/hackclub/struggle-tracker/internal/protocol"
+	"github.com/hackclub/friction/internal/daemon"
+	"github.com/hackclub/friction/internal/protocol"
 )
 
 func main() {
-	baseURL := flag.String("url", "http://127.0.0.1:8080", "struggle-server base URL")
+	baseURL := flag.String("url", "http://127.0.0.1:8080", "friction-server base URL")
 	token := flag.String("token", "", "API token for HMAC signing")
 	totalReqs := flag.Int("requests", 500, "total signed HeartbeatBatch requests to send")
 	concurrency := flag.Int("concurrency", 20, "concurrent worker goroutines")
@@ -149,7 +149,7 @@ func main() {
 	}
 
 	rps := float64(okCount.Load()) / elapsed.Seconds()
-	fmt.Printf("=== Struggle Tracker Scale Benchmark ===\n")
+	fmt.Printf("=== friction Scale Benchmark ===\n")
 	fmt.Printf("Target:       %s\n", endpoint)
 	fmt.Printf("Requests:     %d ok / %d err (concurrency=%d, buckets/batch=%d)\n",
 		okCount.Load(), errCount.Load(), *concurrency, *bucketsPerBatch)

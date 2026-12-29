@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+# SPDX-FileCopyrightText: 2026 The friction Authors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # This program is free software: you can redistribute it and/or modify
@@ -17,12 +17,12 @@
 
 # One-line cross-platform installer for macOS and Linux.
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.sh | sh
-#   STRUGGLE_REPO_DIR=/path/to/struggle-tracker sh scripts/install.sh
+#   curl -fsSL https://raw.githubusercontent.com/reychakcoding/friction/main/scripts/install.sh | sh
+#   STRUGGLE_REPO_DIR=/path/to/friction sh scripts/install.sh
 
 set -eu
 
-REPO_URL="${STRUGGLE_RELEASE_BASE:-https://github.com/reychakcoding/struggle-tracker/releases/latest/download}"
+REPO_URL="${STRUGGLE_RELEASE_BASE:-https://github.com/reychakcoding/friction/releases/latest/download}"
 INSTALL_DIR="${STRUGGLE_INSTALL_DIR:-$HOME/.local/bin}"
 STRUGGLE_HOME="$HOME/.struggle"
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd || pwd)"
@@ -94,11 +94,11 @@ elif [ "$OS" = "linux" ] && command -v systemctl >/dev/null 2>&1; then
   mkdir -p "$UNIT_DIR"
   cat > "$UNIT_PATH" <<EOF
 [Unit]
-Description=Struggle Tracker local daemon
+Description=friction local daemon
 After=network.target
 
 [Service]
-ExecStart=$INSTALL_DIR/struggle daemon
+ExecStart=$INSTALL_DIR/friction daemon
 Restart=on-failure
 RestartSec=5
 
@@ -133,7 +133,7 @@ if [ -n "$REPO_DIR" ] && [ -d "$REPO_DIR/plugins" ]; then
   # Cursor / VS Code / Windsurf / Antigravity
   for EXT_ROOT in "$HOME/.vscode/extensions" "$HOME/.cursor/extensions" "$HOME/.windsurf/extensions" "$HOME/.antigravity/extensions"; do
     if [ -d "$EXT_ROOT" ]; then
-      TARGET="$EXT_ROOT/hackclub.struggle-tracker-0.1.0"
+      TARGET="$EXT_ROOT/hackclub.friction-0.1.0"
       mkdir -p "$TARGET"
       cp "$REPO_DIR/plugins/cursor-vscode/package.json" "$REPO_DIR/plugins/cursor-vscode/extension.js" "$TARGET/"
       echo "Installed editor extension to $TARGET"
@@ -152,5 +152,5 @@ if [ -n "$REPO_DIR" ] && [ -d "$REPO_DIR/plugins" ]; then
   fi
 fi
 
-echo "Struggle Tracker installed! Ensure $INSTALL_DIR is on your PATH."
+echo "friction installed! Ensure $INSTALL_DIR is on your PATH."
 echo "Run 'struggle status' to verify."

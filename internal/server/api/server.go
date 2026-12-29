@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -24,9 +24,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/protocol"
-	"github.com/hackclub/struggle-tracker/internal/server/db"
-	"github.com/hackclub/struggle-tracker/internal/server/web"
+	"github.com/hackclub/friction/internal/protocol"
+	"github.com/hackclub/friction/internal/server/db"
+	"github.com/hackclub/friction/internal/server/web"
 )
 
 // Config configures the central HTTP server.
@@ -127,7 +127,7 @@ func (s *Server) handleHomePage(w http.ResponseWriter, r *http.Request) {
 	pstats, _ := s.store.GetPlatformStats(r.Context())
 	users, _ := s.store.ListRecentUsers(r.Context(), 10)
 	s.renderPage(w, "home", map[string]any{
-		"Title":       "Struggle Tracker — AI-Native Time Verification",
+		"Title":       "friction — AI-Native Time Verification",
 		"CurrentUser": s.CurrentUser(r),
 		"DevAuth":     s.cfg.DevAuth,
 		"Backend":     s.store.BackendName(),
@@ -213,7 +213,7 @@ func (s *Server) handleProfilePage(w http.ResponseWriter, r *http.Request) {
 
 	baseURL := strings.TrimRight(s.cfg.PublicBaseURL, "/")
 	s.renderPage(w, "profile", map[string]any{
-		"Title":         "@" + stats.User.Username + " — Struggle Tracker",
+		"Title":         "@" + stats.User.Username + " — friction",
 		"CurrentUser":   s.CurrentUser(r),
 		"DevAuth":       s.cfg.DevAuth,
 		"Backend":       s.store.BackendName(),
@@ -229,14 +229,14 @@ func (s *Server) handleProfilePage(w http.ResponseWriter, r *http.Request) {
 		"DebugPct":      pct(debug),
 		"HeatmapCells":  cells,
 		"Milestones":    milestones,
-		"BadgeMarkdown": "[![Struggle Tracker](" + baseURL + "/badge/" + stats.User.Username + ".svg)](" + baseURL + "/u/" + stats.User.Username + ")",
+		"BadgeMarkdown": "[![friction](" + baseURL + "/badge/" + stats.User.Username + ".svg)](" + baseURL + "/u/" + stats.User.Username + ")",
 		"BaseURL":       baseURL,
 	})
 }
 
 func (s *Server) handleAuditUploadPage(w http.ResponseWriter, r *http.Request) {
 	s.renderPage(w, "audit", map[string]any{
-		"Title":       "Upload Fraud Squad Audit Bundle — Struggle Tracker",
+		"Title":       "Upload Fraud Squad Audit Bundle — friction",
 		"CurrentUser": s.CurrentUser(r),
 		"DevAuth":     s.cfg.DevAuth,
 		"Backend":     s.store.BackendName(),
@@ -256,7 +256,7 @@ func (s *Server) handleAuditInspectorPage(w http.ResponseWriter, r *http.Request
 		return
 	}
 	s.renderPage(w, "audit", map[string]any{
-		"Title":       "Fraud Squad Audit " + auditID + " — Struggle Tracker",
+		"Title":       "Fraud Squad Audit " + auditID + " — friction",
 		"CurrentUser": s.CurrentUser(r),
 		"DevAuth":     s.cfg.DevAuth,
 		"Backend":     s.store.BackendName(),

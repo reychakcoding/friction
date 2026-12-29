@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -27,7 +27,7 @@ import (
 var templatesFS embed.FS
 
 // ParsePages parses layout.html paired with each page template from the
-// embedded filesystem so struggle-server compiles to a single static binary.
+// embedded filesystem so friction-server compiles to a single static binary.
 func ParsePages() (map[string]*template.Template, error) {
 	funcs := template.FuncMap{
 		"divf": func(a, b float64) float64 {

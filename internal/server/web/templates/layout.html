@@ -1,5 +1,5 @@
 {{- /*
-  Copyright (C) 2026 Hack Club Struggle Tracker Contributors
+  Copyright (C) 2026 Hack Club friction Contributors
   SPDX-License-Identifier: AGPL-3.0-or-later
 */ -}}
 <!DOCTYPE html>
@@ -7,7 +7,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{if .Title}}{{.Title}} — {{end}}struggle</title>
+  <title>{{if .Title}}{{.Title}} — {{end}}friction</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/htmx.org@2.0.4"></script>
@@ -19,7 +19,7 @@
   <style>
     body {
       font-family: 'Outfit', sans-serif;
-      background-color: #FAF9F6;
+      background-color: #FFFFFF;
       color: #18181B;
     }
     h1, h2, h3, .font-display {
@@ -31,18 +31,14 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#EC3750]/15 selection:text-[#EC3750]">
-  <header class="border-b border-stone-200/80 bg-[#FAF9F6]/90 backdrop-blur sticky top-0 z-30">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#FF006E]/15 selection:text-[#FF006E]">
+  <header class="border-b border-stone-200/80 bg-[#FFFFFF]/90 backdrop-blur sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-6 h-15 py-3.5 flex items-center justify-between">
       <div class="flex items-center gap-7">
         <a href="/" class="font-display font-bold text-lg tracking-tight text-zinc-900">
-          struggle
+          friction
         </a>
-        <nav class="hidden sm:flex items-center gap-5 text-sm text-zinc-500">
-          <a href="/#how-it-works" class="hover:text-zinc-900 transition">How it works</a>
-          <a href="/#privacy" class="hover:text-zinc-900 transition">Privacy</a>
-          <a href="/audits/upload" class="hover:text-zinc-900 transition">Audit check</a>
-        </nav>
+        
       </div>
       <div class="flex items-center gap-2.5 text-xs">
         {{if .CurrentUser}}
@@ -59,11 +55,11 @@
                 Demo profile
               </button>
             </form>
-            <a href="/auth/dev-login?username=builder" class="font-semibold px-4 py-1.5 rounded-full bg-[#EC3750] text-white hover:bg-[#d62c44] transition">
+            <a href="/auth/dev-login?username=builder" class="font-semibold px-4 py-1.5 rounded-full bg-[#FF006E] text-white hover:bg-[#D9005D] transition">
               Dev sign in
             </a>
           {{else}}
-            <a href="/auth/slack/login" class="font-semibold px-4 py-1.5 rounded-full bg-[#EC3750] text-white hover:bg-[#d62c44] transition">
+            <a href="/auth/slack/login" class="font-semibold px-4 py-1.5 rounded-full bg-[#FF006E] text-white hover:bg-[#D9005D] transition">
               Sign in with Hack Club
             </a>
           {{end}}
@@ -79,7 +75,7 @@
   <footer class="border-t border-stone-200/80 py-8 mt-16 text-xs text-zinc-500">
     <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div>
-        <span class="font-display font-bold text-zinc-800">struggle</span> · Built for Hack Club · Open source under <span class="font-mono">AGPL-3.0</span>
+        <span class="font-display font-bold text-zinc-800">friction</span> · Built for Hack Club · Open source under <span class="font-mono">AGPL-3.0</span>
       </div>
       <div class="flex items-center gap-5">
         <a href="/audits/upload" class="hover:text-zinc-900">Verify .tar.zst bundle</a>

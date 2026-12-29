@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -29,8 +29,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/daemon"
-	"github.com/hackclub/struggle-tracker/internal/protocol"
+	"github.com/hackclub/friction/internal/daemon"
+	"github.com/hackclub/friction/internal/protocol"
 )
 
 func main() {
@@ -72,11 +72,11 @@ func printUsage() {
 	fmt.Println(`struggle — AI-native Productive Struggle time tracker
 
 Usage:
-  struggle daemon [--db path] [--addr 127.0.0.1:19847] [--socket path] [--config path] [--watch dir] [--nudges=true|false]
+  friction daemon [--db path] [--addr 127.0.0.1:19847] [--socket path] [--config path] [--watch dir] [--nudges=true|false]
   struggle wrap   [--project path] [--addr http://127.0.0.1:19847] -- <command...>
   struggle status [--db path] [--addr http://127.0.0.1:19847] [--json]
-  struggle verify [--db path]
-  struggle export --project <id|path> --out <file.tar.zst> [--redact-prompts] [--db path]
+  friction verify [--db path]
+  friction export --project <id|path> --out <file.tar.zst> [--redact-prompts] [--db path]
   struggle auth   --server <url> --token <api_key> [--config path]
   struggle version`)
 }
@@ -147,7 +147,7 @@ func cmdDaemon(args []string) error {
 	}
 	go func() { errCh <- server.Start(ctx) }()
 
-	fmt.Fprintf(os.Stderr, "struggle daemon %s listening on http://%s (vault: %s)\n",
+	fmt.Fprintf(os.Stderr, "friction daemon %s listening on http://%s (vault: %s)\n",
 		daemon.ClientVersion, cfg.ListenAddr, cfg.DBPath)
 
 	select {
@@ -224,7 +224,7 @@ func cmdStatus(args []string) error {
 		mode = "live daemon"
 	}
 
-	fmt.Printf("Struggle Tracker %s (%s)\n", snap.ClientVersion, mode)
+	fmt.Printf("friction %s (%s)\n", snap.ClientVersion, mode)
 	fmt.Printf("  Active project:           %s\n", proj)
 	fmt.Printf("  Today effective time:     %s\n", formatDuration(snap.TodayEffectiveSecs))
 	fmt.Printf("    Manual Coding:          %s\n", formatDuration(manual))
@@ -273,7 +273,7 @@ func cmdExport(args []string) error {
 		return err
 	}
 	if *project == "" || *outPath == "" {
-		return fmt.Errorf("usage: struggle export --project <id|path> --out <file.tar.zst> [--redact-prompts]")
+		return fmt.Errorf("usage: friction export --project <id|path> --out <file.tar.zst> [--redact-prompts]")
 	}
 
 	cfg, _ := daemon.LoadConfig(*cfgPath)

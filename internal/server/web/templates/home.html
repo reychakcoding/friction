@@ -1,5 +1,5 @@
 {{- /*
-  Copyright (C) 2026 Hack Club Struggle Tracker Contributors
+  Copyright (C) 2026 Hack Club friction Contributors
   SPDX-License-Identifier: AGPL-3.0-or-later
 */ -}}
 {{define "content"}}
@@ -26,8 +26,8 @@
           </button>
         </div>
         <div class="flex items-center gap-2 font-mono text-xs sm:text-sm overflow-x-auto py-0.5">
-          <span class="text-[#EC3750] select-none">&gt;</span>
-          <code id="install-cmd" class="text-zinc-100 whitespace-nowrap">irm https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.ps1 | iex</code>
+          <span class="text-[#FF006E] select-none">&gt;</span>
+          <code id="install-cmd" class="text-zinc-100 whitespace-nowrap">irm https://raw.githubusercontent.com/reychakcoding/friction/main/scripts/install.ps1 | iex</code>
         </div>
       </div>
       <p class="mt-2.5 text-xs text-zinc-500">
@@ -41,12 +41,12 @@
     <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs space-y-3.5">
       <div class="flex items-center justify-between border-b border-stone-100 pb-3">
         <span class="font-mono text-xs text-zinc-400">35m session</span>
-        <span class="font-mono text-xs text-[#EC3750] font-semibold">13m 48s real focus</span>
+        <span class="font-mono text-xs text-[#FF006E] font-semibold">13m 48s real focus</span>
       </div>
       <div class="space-y-2 text-xs">
         <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50 border border-stone-200/70">
           <span class="text-zinc-800"><span class="font-mono text-zinc-400 mr-1.5">14:02</span> Writing prompt &amp; specs</span>
-          <span class="font-mono font-medium text-indigo-600">1.0x</span>
+          <span class="font-mono font-medium text-[#3A86FF]">1.0x</span>
         </div>
         <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50/50 text-zinc-400">
           <span><span class="font-mono mr-1.5">14:04</span> Agent running while AFK</span>
@@ -54,15 +54,15 @@
         </div>
         <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50 border border-stone-200/70">
           <span class="text-zinc-800"><span class="font-mono text-zinc-400 mr-1.5">14:18</span> Checking localhost preview</span>
-          <span class="font-mono font-medium text-amber-600">0.4x</span>
+          <span class="font-mono font-medium text-[#FFBE0B]">0.4x</span>
         </div>
         <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50/50 text-zinc-400">
           <span><span class="font-mono mr-1.5">14:20</span> Same error loop ×6</span>
-          <span class="font-mono text-[#EC3750]">0.0x</span>
+          <span class="font-mono text-[#FF006E]">0.0x</span>
         </div>
         <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-stone-50 border border-stone-200/70">
           <span class="text-zinc-800"><span class="font-mono text-zinc-400 mr-1.5">14:26</span> Edit + test exit 1 → 0</span>
-          <span class="font-mono font-medium text-indigo-600">1.0x</span>
+          <span class="font-mono font-medium text-[#3A86FF]">1.0x</span>
         </div>
       </div>
     </div>
@@ -94,9 +94,9 @@
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-stone-100">
     <div>
       <h2 class="font-display text-lg font-bold text-zinc-900">Try the 60-second window scorer</h2>
-      <p class="text-xs text-zinc-500 mt-0.5">Click a scenario to see how Struggle credits or filters that minute.</p>
+      <p class="text-xs text-zinc-500 mt-0.5">Click a scenario to see how friction credits or filters that minute.</p>
     </div>
-    <span id="sim-badge" class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+    <span id="sim-badge" class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#3A86FF]/10 text-[#3A86FF] border border-[#3A86FF]/30">
       1.0x · 60s credited
     </span>
   </div>
@@ -137,7 +137,7 @@
       </ul>
     </div>
     <div class="bg-white border border-stone-200 rounded-2xl p-5">
-      <div class="font-display font-bold text-sm text-[#EC3750] mb-3">Stays on your laptop</div>
+      <div class="font-display font-bold text-sm text-[#FF006E] mb-3">Stays on your laptop</div>
       <ul class="space-y-2 text-zinc-600 text-xs">
         <li>• Source code &amp; file diffs</li>
         <li>• AI prompts &amp; model responses</li>
@@ -150,9 +150,9 @@
 
 <script>
   const cmds = {
-    win: 'irm https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.ps1 | iex',
-    mac: 'curl -fsSL https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.sh | bash',
-    linux: 'curl -fsSL https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.sh | bash'
+    win: 'irm https://raw.githubusercontent.com/reychakcoding/friction/main/scripts/install.ps1 | iex',
+    mac: 'curl -fsSL https://raw.githubusercontent.com/reychakcoding/friction/main/scripts/install.sh | bash',
+    linux: 'curl -fsSL https://raw.githubusercontent.com/reychakcoding/friction/main/scripts/install.sh | bash'
   };
   function setInstallOS(os) {
     document.getElementById('install-cmd').textContent = cmds[os];
@@ -172,12 +172,12 @@
   const simStates = {
     debug: {
       badge: '1.0x · 60s credited',
-      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#3A86FF]/10 text-[#3A86FF] border border-[#3A86FF]/30',
       text: 'debugging_verification → Full 1.0x credit (60s) because you inspected files and turned a failing exit code into 0.'
     },
     preview: {
       badge: '0.4x · 24s credited',
-      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#FFBE0B]/15 text-[#FB5607] border border-[#FFBE0B]/40',
       text: 'ai_orchestration → 0.4x credit (24s), capped at 2 consecutive minutes until you inspect code or run tests.'
     },
     afk: {
@@ -187,7 +187,7 @@
     },
     loop: {
       badge: '0.0x · 0s filtered',
-      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-50 text-[#EC3750] border border-rose-200',
+      cls: 'font-mono text-xs font-semibold px-3.5 py-1.5 rounded-full bg-rose-50 text-[#FF006E] border border-rose-200',
       text: 'filtered_dark_flow → 0.0x credit after 5+ consecutive minutes of oscillating diffs or identical failing builds.'
     }
   };

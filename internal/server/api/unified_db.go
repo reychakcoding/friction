@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -29,7 +29,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/server/db"
+	"github.com/hackclub/friction/internal/server/db"
 )
 
 // UnifiedProjectPayload is the signed Hack Club Unified Projects DB contract.

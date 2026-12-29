@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/protocol"
+	"github.com/hackclub/friction/internal/protocol"
 )
 
 const (
@@ -115,14 +115,14 @@ func (n *Notifier) Observe(b protocol.ScoredBucket, now time.Time) bool {
 	case b.Category == protocol.CategoryFilteredDarkFlow:
 		note = &Notification{
 			Kind:  "dark_flow",
-			Title: "Struggle Tracker — Pause & Inspect",
+			Title: "friction — Pause & Inspect",
 			Body:  "Looks like you've been stuck in a repeating loop for 5+ min. Try stepping back, reading the diff, or checking related files.",
 		}
 	case n.activeSeconds >= IdleRecapMinActiveSeconds && n.consecutiveIdleMins > IdleRecapMinConsecutiveIdle && !n.idleRecapSent:
 		mins := int(n.activeSeconds / 60.0)
 		note = &Notification{
 			Kind:  "idle_recap",
-			Title: "Struggle Tracker — Session Recap",
+			Title: "friction — Session Recap",
 			Body:  fmt.Sprintf("Nice focus! You logged %d min of productive struggle before stepping away. Tracking resumes automatically when you return.", mins),
 		}
 		n.idleRecapSent = true
@@ -159,7 +159,7 @@ func sendNativeNotification(note Notification) error {
 				`try{[Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime]|Out-Null;`+
 				`$x=[Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);`+
 				`$tx=$x.GetElementsByTagName('text');$tx.Item(0).AppendChild($x.CreateTextNode($t))|Out-Null;$tx.Item(1).AppendChild($x.CreateTextNode($b))|Out-Null;`+
-				`[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('Struggle Tracker').Show([Windows.UI.Notifications.ToastNotification]::new($x))}`+
+				`[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('friction').Show([Windows.UI.Notifications.ToastNotification]::new($x))}`+
 				`catch{Add-Type -AssemblyName System.Windows.Forms;$ni=New-Object System.Windows.Forms.NotifyIcon;$ni.Icon=[System.Drawing.SystemIcons]::Information;$ni.Visible=$true;$ni.ShowBalloonTip(4000,$t,$b,[System.Windows.Forms.ToolTipIcon]::Info);Start-Sleep -Milliseconds 4200;$ni.Dispose()}`,
 			title, body,
 		)

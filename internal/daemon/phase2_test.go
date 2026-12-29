@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/protocol"
+	"github.com/hackclub/friction/internal/protocol"
 )
 
 func TestClassifyFocusTarget(t *testing.T) {
@@ -43,7 +43,7 @@ func TestClassifyFocusTarget(t *testing.T) {
 		title string
 		want  string
 	}{
-		{"C:\\Program Files\\Cursor\\Cursor.exe", "main.go - struggle-tracker", protocol.FocusIDE},
+		{"C:\\Program Files\\Cursor\\Cursor.exe", "main.go - friction", protocol.FocusIDE},
 		{"Code.exe", "vault.go", protocol.FocusIDE},
 		{"/usr/bin/nvim", "", protocol.FocusIDE},
 		{"WindowsTerminal.exe", "PowerShell", protocol.FocusTerminal},

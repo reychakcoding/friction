@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+# SPDX-FileCopyrightText: 2026 The friction Authors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # This program is free software: you can redistribute it and/or modify
@@ -14,15 +14,15 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# One-line Windows installer for Struggle Tracker.
+# One-line Windows installer for friction.
 # Usage:
-#   irm https://raw.githubusercontent.com/reychakcoding/struggle-tracker/main/scripts/install.ps1 | iex
-#   .\scripts\install.ps1 -RepoDir D:\struggle-tracker
+#   irm https://raw.githubusercontent.com/reychakcoding/friction/main/scripts/install.ps1 | iex
+#   .\scripts\install.ps1 -RepoDir D:\friction
 
 param(
     [string]$RepoDir = "",
     [string]$InstallDir = "$env:LOCALAPPDATA\StruggleTracker\bin",
-    [string]$ReleaseBase = "https://github.com/reychakcoding/struggle-tracker/releases/latest/download"
+    [string]$ReleaseBase = "https://github.com/reychakcoding/friction/releases/latest/download"
 )
 
 $ErrorActionPreference = "Stop"
@@ -116,7 +116,7 @@ if ($RepoDir -and (Test-Path (Join-Path $RepoDir "plugins"))) {
     )
     foreach ($Root in $EditorRoots) {
         if (Test-Path $Root) {
-            $Target = Join-Path $Root "hackclub.struggle-tracker-0.1.0"
+            $Target = Join-Path $Root "hackclub.friction-0.1.0"
             New-Item -ItemType Directory -Force -Path $Target | Out-Null
             Copy-Item -Force (Join-Path $RepoDir "plugins\cursor-vscode\package.json") $Target
             Copy-Item -Force (Join-Path $RepoDir "plugins\cursor-vscode\extension.js") $Target
@@ -134,4 +134,4 @@ if ($RepoDir -and (Test-Path (Join-Path $RepoDir "plugins"))) {
     }
 }
 
-Write-Host "Struggle Tracker installed! Run 'struggle status' in a new terminal to verify."
+Write-Host "friction installed! Run 'struggle status' in a new terminal to verify."

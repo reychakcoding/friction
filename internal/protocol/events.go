@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -15,12 +15,12 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // Package protocol defines the strongly-typed wire schema shared by the
-// Struggle Tracker client daemon and the central server.
+// friction client daemon and the central server.
 //
 // Privacy contract (AGENTS.md rule 4):
 //   - RawEvent.RawPrompt and RawEvent.RawOutput are LOCAL VAULT ONLY. They are
 //     persisted in the local SQLite vault and may appear in an explicit
-//     `struggle export` audit bundle, but they are never part of a
+//     `friction export` audit bundle, but they are never part of a
 //     HeartbeatBatch.
 //   - HeartbeatBatch carries ONLY ScoredBucket rows (aggregated 60-second UTC
 //     bucket summaries) plus client version and HMAC/signature metadata.

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -30,11 +30,11 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/hackclub/struggle-tracker/internal/protocol"
+	"github.com/hackclub/friction/internal/protocol"
 )
 
 // SQLiteStore implements Store using pure-Go modernc.org/sqlite in WAL mode
-// so struggle-server runs locally with zero external dependencies.
+// so friction-server runs locally with zero external dependencies.
 type SQLiteStore struct {
 	mu sync.Mutex
 	db *sql.DB

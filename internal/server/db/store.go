@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -21,7 +21,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/protocol"
+	"github.com/hackclub/friction/internal/protocol"
 )
 
 // Sentinel errors shared across PostgreSQL and SQLite backends.
@@ -30,7 +30,7 @@ var (
 	ErrDuplicateNonce = errors.New("db: duplicate nonce (replay detected)")
 )
 
-// User represents a registered Struggle Tracker account.
+// User represents a registered friction account.
 type User struct {
 	ID            string    `json:"id"`
 	Username      string    `json:"username"`

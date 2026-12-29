@@ -9,9 +9,9 @@ Lightweight zero-dependency extension (`extension.js`) that tracks:
 ## Local Install
 
 Copy this directory into your editor's extensions folder:
-- VS Code: `~/.vscode/extensions/hackclub.struggle-tracker-0.1.0`
-- Cursor: `~/.cursor/extensions/hackclub.struggle-tracker-0.1.0`
-- Windsurf: `~/.windsurf/extensions/hackclub.struggle-tracker-0.1.0`
-- Antigravity: `~/.antigravity/extensions/hackclub.struggle-tracker-0.1.0`
+- VS Code: `~/.vscode/extensions/hackclub.friction-0.1.0`
+- Cursor: `~/.cursor/extensions/hackclub.friction-0.1.0`
+- Windsurf: `~/.windsurf/extensions/hackclub.friction-0.1.0`
+- Antigravity: `~/.antigravity/extensions/hackclub.friction-0.1.0`
 
 Restart the editor. Requests are restricted strictly to loopback (`127.0.0.1` / `localhost` / `::1`).

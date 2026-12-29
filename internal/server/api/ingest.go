@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -29,9 +29,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/daemon"
-	"github.com/hackclub/struggle-tracker/internal/protocol"
-	"github.com/hackclub/struggle-tracker/internal/server/db"
+	"github.com/hackclub/friction/internal/daemon"
+	"github.com/hackclub/friction/internal/protocol"
+	"github.com/hackclub/friction/internal/server/db"
 )
 
 const (
@@ -323,7 +323,7 @@ func (s *Server) handleUserBadgeSVG(w http.ResponseWriter, r *http.Request) {
 	}
 	label := fmt.Sprintf("%.1fh verified | trust %d/100", stats.TotalEffSecs/3600.0, stats.TrustScore)
 	color := trustColor(stats.TrustScore)
-	renderBadgeSVG(w, "struggle tracker", label, color)
+	renderBadgeSVG(w, "friction", label, color)
 }
 
 func (s *Server) handleProjectBadgeSVG(w http.ResponseWriter, r *http.Request) {

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 The Struggle Tracker Authors
+// SPDX-FileCopyrightText: 2026 The friction Authors
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // This program is free software: you can redistribute it and/or modify
@@ -26,13 +26,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/hackclub/struggle-tracker/internal/server/api"
-	"github.com/hackclub/struggle-tracker/internal/server/db"
+	"github.com/hackclub/friction/internal/server/api"
+	"github.com/hackclub/friction/internal/server/db"
 )
 
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintf(os.Stderr, "struggle-server error: %v\n", err)
+		fmt.Fprintf(os.Stderr, "friction-server error: %v\n", err)
 		os.Exit(1)
 	}
 }
@@ -98,7 +98,7 @@ func run() error {
 
 	errCh := make(chan error, 1)
 	go func() {
-		fmt.Fprintf(os.Stderr, "struggle-server listening on %s (backend=%s, dev_auth=%v)\n",
+		fmt.Fprintf(os.Stderr, "friction-server listening on %s (backend=%s, dev_auth=%v)\n",
 			listenAddr, store.BackendName(), devAuth)
 		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			errCh <- err

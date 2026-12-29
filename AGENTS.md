@@ -1,7 +1,7 @@
-# AGENTS.md — Struggle Tracker Engineering Rules
+# AGENTS.md — friction Engineering Rules
 
 These rules are **mandatory** for every agent and human working in this repository.
-They exist to keep Struggle Tracker honest (anti-spoof), private (privacy-first),
+They exist to keep friction honest (anti-spoof), private (privacy-first),
 and dependency-lean (zero-CGO, tiny footprint). Read them before touching any code.
 
 ## 1. License & headers
@@ -42,7 +42,7 @@ and dependency-lean (zero-CGO, tiny footprint). Read them before touching any co
 - `RawEvent.RawPrompt` and `RawEvent.RawOutput` are local-vault-only. They are
   never placed into a `HeartbeatBatch`.
 - Raw traces leave the machine **only** when the user explicitly runs
-  `struggle export`, which produces a `.tar.zst` audit bundle
+  `friction export`, which produces a `.tar.zst` audit bundle
   (`ExportAuditBundle`). The bundle honors a `redactPrompts` flag that replaces
   prompt/output text with `"[REDACTED]"` while preserving exact byte lengths
   and SHA-256 digests.
@@ -71,7 +71,7 @@ commit. The ledger is hash-chained (`entry_hash` over
 ## Directory layout
 
 ```
-struggle-tracker/
+friction/
 ├── LICENSE                  # Official AGPLv3 text — never modify
 ├── AGENTS.md                # This file — mandatory engineering rules
 ├── go.mod / go.sum          # Pure-Go dependencies only

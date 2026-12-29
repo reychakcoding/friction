@@ -1,4 +1,4 @@
-# Struggle Tracker Local Plugin API
+# friction Local Plugin API
 
 The local client daemon binds strictly to loopback **`http://127.0.0.1:19847`** (and a mode-`0600` Unix domain socket at **`~/.struggle/struggle.sock`** on macOS/Linux). No authentication token is required for local plugins; non-loopback interfaces are never bound.
 
@@ -25,8 +25,8 @@ Accepts either a **single event object** or a **JSON array** of event objects (u
 | `prompt_length` | integer | No | Byte length of the prompt (computed automatically if `raw_prompt` is provided). |
 | `model_name` | string | No | Model identifier (e.g., `"claude-sonnet"`, `"gpt-5"`). |
 | `harness_name` | string | No | Harness identifier (e.g., `"opencode"`, `"claude-code"`, `"aider"`). Leave empty for human actions. |
-| `raw_prompt` | string | No | **LOCAL VAULT ONLY.** Stored solely in local SQLite for explicit `struggle export` audits; never synced or exposed on HTTP. |
-| `raw_output` | string | No | **LOCAL VAULT ONLY.** Stored solely in local SQLite for explicit `struggle export` audits; never synced or exposed on HTTP. |
+| `raw_prompt` | string | No | **LOCAL VAULT ONLY.** Stored solely in local SQLite for explicit `friction export` audits; never synced or exposed on HTTP. |
+| `raw_output` | string | No | **LOCAL VAULT ONLY.** Stored solely in local SQLite for explicit `friction export` audits; never synced or exposed on HTTP. |
 | `input_entropy` | integer | No | Keystroke/scroll/command variance count (never keystroke content). |
 | `focus_target` | string | No | One of `ide`, `terminal`, `browser_preview`, `docs`, `synthetic_ping`, `non_dev`. |
 | `duration_seconds` | number | No | Seconds spent on `focus_target` or command duration. |

@@ -1,4 +1,4 @@
-# OpenCode Plugin for Struggle Tracker
+# OpenCode Plugin for friction
 
 Captures `ai_prompt`, `ai_tool_call`, `ai_response`, `file_edit`, `terminal_cmd`, `model_name`, and `prompt_length` events and posts them to the local loopback daemon (`http://127.0.0.1:19847/api/v1/events`).
 
