@@ -1,4 +1,4 @@
-module github.com/hackclub/struggle-tracker
+module github.com/hackclub/friction
 
 go 1.26.0
 
